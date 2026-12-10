@@ -47,6 +47,8 @@ OCI service limits (load balancers, cores, VCNs) before creating a gateway.
 > `Allow group <prefix>-controller-group to read resource-availability in tenancy` to the
 > existing `<prefix>-controller-policy`, in the console or with `oci iam policy update`. Without
 > it, the controller cannot read the limits and leaves them out of its gateway checks.
+> Such accounts also have `use virtual-network-family` in each selected compartment; change it
+> to `manage virtual-network-family`, or re-run the script, which rewrites the policy.
 
 > **Note on discovery scope:** because the read permissions are tenancy-wide, the controller
 > discovers resources across every compartment in the tenancy, not just the ones selected here.
@@ -67,6 +69,13 @@ The script is idempotent: an existing group, policy, user or group membership wi
 name is reused rather than recreated (the policy statements are updated in place). A new API
 key is generated on every run — OCI allows a maximum of 3 API keys per user, so delete unused
 ones if you re-run repeatedly.
+
+A re-run replaces the policy's statements with those for the compartments selected in that run.
+Select every compartment the controller should manage, including ones selected earlier, or they
+lose their `manage` permissions.
+
+If the API key upload fails, the script prints the error, writes the uninstaller, and exits 1
+without printing credentials.
 
 ## Uninstalling
 

@@ -480,6 +480,12 @@ echo "Created uninstaller script in the current directory '$cleanup_file'"
 
 chmod +x $cleanup_file
 
+if [[ $upload_rc -ne 0 ]]; then
+    echo "Onboarding incomplete: the API key was not uploaded, so no credentials are printed."
+    echo "Fix the error above and re-run, or run ./$cleanup_file to remove what this run created."
+    exit 1
+fi
+
 echo
 echo "----------------------------------------------------------------------------------------------------"
 echo "Information shown below is needed to onboard Tenant/Compartment to the Cisco Multicloud Defense Controller"
